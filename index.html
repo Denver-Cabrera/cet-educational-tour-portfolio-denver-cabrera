@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Educational Tour Portfolio</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400;12..96,75..100,800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #211d24;
+      --panel: #2c2731;
+      --ink: #faf6f2;
+      --muted: #b5adb9;
+      --coral: #ee6a4a
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 17px/1.6 "Bricolage Grotesque", Arial, sans-serif
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 24px
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 22px
+    }
+
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      margin-right: 22px
+    }
+
+    nav a:hover,
+    a:focus-visible {
+      color: var(--coral)
+    }
+
+    h1,
+    h2 {
+      font-weight: 800;
+      font-stretch: 75%;
+      line-height: .95
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 6.5rem)
+    }
+
+    h2 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      margin-bottom: 28px
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 40px;
+      align-items: center;
+      padding-top: 60px
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 44ch;
+      margin: 20px 0 28px
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--coral);
+      color: var(--bg);
+      padding: 14px 24px;
+      font-weight: 800;
+      text-decoration: none
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--ink)
+    }
+
+    section {
+      padding-top: 90px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px
+    }
+
+    .shot {
+      position: relative;
+      aspect-ratio: 4/3;
+      background: var(--panel);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      text-align: center;
+      padding: 12px;
+      overflow: hidden
+    }
+
+    .shot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .cert img {
+      object-fit: contain
+    }
+
+    .photo {
+      aspect-ratio: 1;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(160deg, var(--coral), var(--panel));
+      color: var(--ink)
+    }
+
+    article {
+      border-top: 2px solid var(--coral);
+      padding: 22px 0;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px
+    }
+
+    article h3 {
+      line-height: 1.2
+    }
+
+    article small {
+      color: var(--muted)
+    }
+
+    footer {
+      padding-top: 80px;
+      padding-bottom: 30px;
+      color: var(--muted)
+    }
+
+    @media(max-width:700px) {
+
+      .hero,
+      article {
+        grid-template-columns: 1fr
+      }
+    }
+
+    article.entry {
+      grid-template-columns: 1fr 2fr;
+      grid-template-rows: auto 1fr;
+      gap: 20px;
+      border: 0
+    }
+
+    .entry .thumb {
+      grid-row: 1 / 3;
+      aspect-ratio: 1;
+      align-self: start
+    }
+
+    .entry .box {
+      background: var(--panel);
+      padding: 20px;
+      text-align: center
+    }
+
+    .entry .title {
+      align-self: start
+    }
+
+    @media(max-width:700px) {
+      article.entry {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto
+      }
+
+      .entry .thumb {
+        grid-row: auto
+      }
+    }
+
+    .shot.cert {
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    #certificates h2 {
+      text-align: center;
+    }
+
+    article.entry {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .entry .box {
+      grid-column: 2 / 4;
+    }
+
+    .entry .extra {
+      aspect-ratio: 1;
+    }
+
+    @media(max-width:700px) {
+      article.entry {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+
+      .entry .box {
+        grid-column: auto;
+      }
+    }
+
+    .entry+.entry {
+      border-top: 1px solid var(--coral);
+      margin-top: 30px;
+      padding-top: 50px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+
+    html {
+      scroll-padding-top: 80px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <nav><a href="#"><strong>My Portfolio</strong></a>
+      <div><a href="#pictures">Pictures</a><a href="#journals">Journals</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <h1>My Educational Tour Portfolio</h1>
+        <p>I’m Denver Jay A. Cabrera, a BSIT student. This is my record of our educational tour.</p>
+        <a class="btn" href="#journals">Read my journals</a>
+      </div>
+      <div class="shot photo">Add images/photo.jpg<img src="images/profile.jpg" alt="My photo" onerror="this.remove()">
+      </div>
+    </header>
+    <section id="pictures">
+      <h2>Pictures</h2>
+      <div class="grid">
+        <div class="shot">Add images/pic1.jpg<img src="images/Jairosoft1.jpg" alt="Tour picture 1"
+            onerror="this.remove()">
+        </div>
+        <div class="shot">Add images/pic2.jpg<img src="images/psso.jpg" alt="Tour picture 2" onerror="this.remove()">
+        </div>
+        <div class="shot">Add images/pic3.jpg<img src="images/Jairo2.jpg" alt="Tour picture 3" onerror="this.remove()">
+        </div>
+        <div class="shot">Add images/pic4.jpg<img src="images/activeS.jpg" alt="Tour picture 4" onerror="this.remove()">
+        </div>
+        <div class="shot">Add images/pic5.jpg<img src="images/buffet.jpg" alt="Tour picture 5" onerror="this.remove()">
+        </div>
+        <div class="shot">Add images/pic6.jpg<img src="images/911(1).jpg" alt="Tour picture 6" onerror="this.remove()">
+        </div>
+      </div>
+    </section>
+
+    <section id="journals">
+      <h2>Journals</h2>
+      <article class="entry">
+        <div class="shot thumb">Add images/journal1.jpg
+          <img src="images/activeS.jpg" alt="First place visited" onerror="this.remove()">
+        </div>
+        <div class="box title">
+          <h3>Active Systems</h3><small>First place visited</small>
+        </div>
+        <div class="box">
+          <p>This is the first company that we visited which is called "Active Systems", a software company in Davao
+            City. They make and sell software that helps businesses
+            manage their daily work. Their main product is ActiveOne Business Management Software. They also offer point
+            of sale (POS) systems, solutions for restaurants and pawnshops, and
+            IT and accounting consultancy. One fact I noted is that the company started in 2005 with just an inventory
+            management system that they built from scratch. Sadly, I only captured 1 photo of the company, I didn't get
+            the instruction before we entered the building.
+          </p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="shot thumb">Add images/journal2.jpg
+          <img src="images/buffet.jpg" alt="Second place visited" onerror="this.remove()">
+        </div>
+        <div class="box title">
+          <h3>SM Lanang Buffet 101</h3><small>Second place visited</small>
+        </div>
+        <div class="box">
+          <p>After our Active Systems tour, we decided to go for a little stroll, because it's almost 12, which is our
+            lunchtime, but it's not that close to 12PM.
+            After our little stroll, we headed to our Lunch Venue, called "Buffet101". It was my first time eating in
+            such fancy restaurant, every food is a 10/10 for me,
+            I even tried to eat a lot as much as I can, so that the money I paid for the lunch will not go to waste :P.
+          </p>
+        </div>
+        <div class="shot extra">Add images/journal1a.jpg
+          <img src="images/steak.jpg" alt="First place, photo 2" onerror="this.remove()">
+        </div>
+        <div class="shot extra">Add images/journal1b.jpg
+          <img src="images/yummers.jpg" alt="First place, photo 3" onerror="this.remove()">
+        </div>
+        <div class="shot extra">Add images/journal1c.jpg
+          <img src="images/yummers1.jpg" alt="First place, photo 4" onerror="this.remove()">
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="shot thumb">Add images/journal3.jpg
+          <img src="images/jairo2.jpg" alt="Third place visited" onerror="this.remove()">
+        </div>
+        <div class="box title">
+          <h3>Jairsoft</h3><small>Third Place Visited</small>
+        </div>
+        <div class="box">
+          <p>After our lunch, our bus decided to go to Cabantian and we visited Jairosoft, an IT company with operations
+            in Davao City.
+            They develop software and websites and provide IT consulting. They sell business software solutions, mainly
+            to help small and medium-sized companies with their work.
+            Their team also tests the software to check that it works properly. The company was founded in 2004</p>
+        </div>
+        <div class="shot extra">Add images/journal1a.jpg
+          <img src="images/jairo6.jpg" alt="First place, photo 2" onerror="this.remove()">
+        </div>
+        <div class="shot extra">Add images/journal1b.jpg
+          <img src="images/jairo5.jpg" alt="First place, photo 3" onerror="this.remove()">
+        </div>
+        <div class="shot extra">Add images/journal1c.jpg
+          <img src="images/jairo4.jpg" alt="First place, photo 4" onerror="this.remove()">
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="shot thumb">Add images/journal4.jpg
+          <img src="images/psso.jpg" alt="Fourth place visited" onerror="this.remove()">
+        </div>
+        <div class="box title">
+          <h3>911</h3><small>Fourth Place Visited</small>
+        </div>
+        <div class="box">
+          <p>During our educational tour, we visited Davao City Central 911, the city's emergency response center.
+            They take emergency calls and send help to people who need it. Their services include medical assistance,
+            fire response, search and rescue, and a K-9 unit.
+            They don't sell products, and their services are free and available 24/7.
+            If you're a 911 respondent you must go to work whenever there's an emergency, even if you're on your day
+            off, even if you're on your own wedding.
+            They taught us alot on how do they find your location whenever you call their services, scary part is there
+            are a lot of cctvs than you expect here in Davao City.
+          </p>
+        </div>
+        <div class="shot extra">Add images/journal1a.jpg
+          <img src="images/911(2).jpg" alt="First place, photo 2" onerror="this.remove()">
+        </div>
+        <div class="shot extra">Add images/journal1b.jpg
+          <img src="images/911.jpg" alt="First place, photo 3" onerror="this.remove()">
+        </div>
+        <div class="shot extra">Add images/journal1c.jpg
+          <img src="images/911(3).jpg" alt="First place, photo 4" onerror="this.remove()">
+        </div>
+      </article>
+    </section>
+    <section id="closing">
+      <h2>My Conclusion</h2>
+      <p>Our Educational Tour gave me the chance to learn beyond the classroom. Seeing different places in person helped
+        me better understand how the things we study are used in real work. I am grateful to our instructors, the people
+        who welcomed us, and my classmates who made the trip memorable. I will carry these lessons with me as I continue
+        my studies as a BSIT student.</p>
+    </section>
+    <footer>Sincerely yours, Denver Jay A. Cabrera - ADV103</footer>
+  </div>
+</body>
+
+</html>
